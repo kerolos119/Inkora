@@ -46,7 +46,7 @@ public class UsersServices implements BaseService<UsersDto, String, SearchReques
         }
         Users savedUser = repo.save(users);
         emailServices.sendMail(dto.getEmail(),
-                "Welcome to medad", "your account has been created successfully.");
+                "Welcome to Inkora", "your account has been created successfully.");
         return mapper.toDto(savedUser);
     }
 
@@ -104,9 +104,6 @@ public class UsersServices implements BaseService<UsersDto, String, SearchReques
             ));
         }
 
-        if (request.getIsActive() == null || request.getIsActive()){
-            query.addCriteria(Criteria.where("isActive").is(true));
-        }
 
         long total = template.count(query,Users.class);
 

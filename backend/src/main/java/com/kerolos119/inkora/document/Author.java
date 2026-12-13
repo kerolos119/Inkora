@@ -22,6 +22,7 @@ public class Author extends Auditable {
     @Indexed(unique = true)
     private String name;
 
-    private Boolean isActive;
+    @Builder.Default
+    private Boolean isActive = true;
 
 }

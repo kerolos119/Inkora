@@ -26,7 +26,12 @@ export interface BackendBookDto extends Record<string, unknown> {
   includes: boolean;
   categoryId: string[];
 }
-export interface BackendAuthorDto { id: string; name: string; isActive?: boolean | null }
+export interface BackendAuthorDto extends Record<string, unknown> {
+  id: string;
+  name: string;
+  imagePath?: string | null;
+  isActive?: boolean | null;
+}
 export interface BackendCategoryDto extends Record<string, unknown> { id: string; name: string; parentCategoryId?: string | null }
 export interface BackendUserDto {
   id: string; username: string; address: string; phoneNumber: string; email: string; role: BackendRole;

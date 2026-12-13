@@ -29,6 +29,14 @@ export const BookCard: React.FC<BookCardProps> = ({
     ? book.price * (1 - book.discount / 100)
     : book.price;
 
+  const pullBook = (e: React.MouseEvent) => {
+    const card = (e.currentTarget as HTMLElement).closest('.book-card');
+    const go = () => onNavigate(`book:${book.id}`);
+    if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    card.classList.add('pulling');
+    window.setTimeout(() => { card.classList.remove('pulling'); go(); }, 520);
+  };
+
   const handleHeartClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsPopping(true);
@@ -158,7 +166,7 @@ export const BookCard: React.FC<BookCardProps> = ({
         <img
           src={book.coverImage}
           alt={book.bookTitle}
-          onClick={() => onNavigate(`book:${book.id}`)}
+          onClick={pullBook}
           className="w-full h-full object-cover cursor-pointer transition-transform duration-700 ease-out group-hover:scale-104"
           loading="lazy"
         />

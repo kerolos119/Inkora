@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-10-20T16:05:24+0300",
+    date = "2026-12-14T01:41:01+0200",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.11 (Eclipse Adoptium)"
 )
 @Component
@@ -56,6 +56,8 @@ public class OrderMapperImpl implements OrderMapper {
 
         orderDto.shippingAddress( entityShippingDetailsAddress( entity ) );
         orderDto.shippingPhone( entityShippingDetailsPhoneNumber( entity ) );
+        orderDto.shippingName( entityShippingDetailsName( entity ) );
+        orderDto.shippingCity( entityShippingDetailsCity( entity ) );
         orderDto.orderStatus( entity.getStatus() );
         orderDto.usersId( entity.getUserId() );
         List<OrderItem> list = entity.getOrderItems();
@@ -168,6 +170,36 @@ public class OrderMapperImpl implements OrderMapper {
         return phoneNumber;
     }
 
+    private String entityShippingDetailsName(Order order) {
+        if ( order == null ) {
+            return null;
+        }
+        ShippingDetails shippingDetails = order.getShippingDetails();
+        if ( shippingDetails == null ) {
+            return null;
+        }
+        String name = shippingDetails.getName();
+        if ( name == null ) {
+            return null;
+        }
+        return name;
+    }
+
+    private String entityShippingDetailsCity(Order order) {
+        if ( order == null ) {
+            return null;
+        }
+        ShippingDetails shippingDetails = order.getShippingDetails();
+        if ( shippingDetails == null ) {
+            return null;
+        }
+        String city = shippingDetails.getCity();
+        if ( city == null ) {
+            return null;
+        }
+        return city;
+    }
+
     protected ShippingDetails orderDtoToShippingDetails(OrderDto orderDto) {
         if ( orderDto == null ) {
             return null;
@@ -177,6 +209,8 @@ public class OrderMapperImpl implements OrderMapper {
 
         shippingDetails.setAddress( orderDto.getShippingAddress() );
         shippingDetails.setPhoneNumber( orderDto.getShippingPhone() );
+        shippingDetails.setName( orderDto.getShippingName() );
+        shippingDetails.setCity( orderDto.getShippingCity() );
 
         return shippingDetails;
     }
@@ -188,5 +222,7 @@ public class OrderMapperImpl implements OrderMapper {
 
         mappingTarget.setAddress( orderDto.getShippingAddress() );
         mappingTarget.setPhoneNumber( orderDto.getShippingPhone() );
+        mappingTarget.setName( orderDto.getShippingName() );
+        mappingTarget.setCity( orderDto.getShippingCity() );
     }
 }

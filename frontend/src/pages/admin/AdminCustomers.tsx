@@ -49,7 +49,7 @@ export const AdminCustomers: React.FC = () => {
         <table className="w-full text-start text-xs">
           <thead>
             <tr className="border-b border-[#E3D6BC] dark:border-[#4A3E2E] text-[#65513F] dark:text-[#A99A82] uppercase tracking-wider font-mono text-xs">
-              <th className="p-3">Patron Handle</th>
+              <th className="p-3">Username</th>
               <th className="p-3">Email Address</th>
               <th className="p-3">Role</th>
               <th className="p-3">Acquisitions</th>

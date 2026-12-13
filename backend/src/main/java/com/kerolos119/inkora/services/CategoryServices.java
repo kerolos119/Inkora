@@ -102,9 +102,6 @@ public class CategoryServices implements BaseService<CategoryDto, String, Search
             ));
         }
 
-        if (request.getIsActive() == null || request.getIsActive()){
-            query.addCriteria(Criteria.where("isActive").is(true));
-        }
 
         long total = template.count(query, Category.class);
 

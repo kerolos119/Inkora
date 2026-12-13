@@ -58,7 +58,7 @@ public final class PublicRoutes {
             "/api/v1/post-comment/post/{postId}",
 
             // ── Shipping fee (public read; PUT is ADMIN-only via @PreAuthorize) ──
-            "/api/v1/settings/shipping",
+            "/api/v1/setting/shipping",
 
     };
 }

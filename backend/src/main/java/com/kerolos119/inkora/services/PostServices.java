@@ -90,9 +90,6 @@ public class PostServices implements BaseService<PostsDto, String, SearchRequest
             ));
         }
 
-        if (request.getIsActive() == null || request.getIsActive()){
-            query.addCriteria(Criteria.where("isActive").is(true));
-        }
 
         long total = template.count(query, Post.class);
 

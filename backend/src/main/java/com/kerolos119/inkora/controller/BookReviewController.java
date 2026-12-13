@@ -67,8 +67,8 @@ public class BookReviewController {
     }
 
     @PatchMapping("/{id}/status")
-    @PreAuthorize("('ADMIN')")
-    public BookReviewDto updateStatus(@PathVariable String id, @RequestBody ReviewStatus status) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public BookReviewDto updateStatus(@PathVariable String id, @RequestParam ReviewStatus status) {
         return service.updateStatus(id, status);
     }
 

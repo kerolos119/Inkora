@@ -6,6 +6,41 @@
   <component name="ChangeListManager">
     <list default="true" id="2f049902-0954-491d-8e09-cc04c2e863fd" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/constants/PublicRoutes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/constants/PublicRoutes.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/document/Author.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/document/Author.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/dto/AuthorDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/dto/AuthorDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/exception/ExceptionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/exception/ExceptionMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/services/CloudinarySevice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/kerolos119/inkora/services/CloudinarySevice.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/messages.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/messages.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/messages_ar.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/messages_ar.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/messages.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/messages_ar.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/messages_ar.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/AuthorMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/AuthorMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/BookMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/BookMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/CartMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/CartMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/CategoryMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/CategoryMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsCommentMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsCommentMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsLikesMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsLikesMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/NewsMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/OrderMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/OrderMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostCommentMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostCommentMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostLikesMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostLikesMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/PostMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/UsersMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/com/kerolos119/inkora/mapper/UsersMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/components/books/BookCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/components/books/BookCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminAuthors.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminAuthors.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminBooks.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminBooks.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminCategories.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminCategories.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminCustomers.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminCustomers.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminDashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminDashboard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminLayout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminOrders.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminOrders.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminReviews.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/pages/admin/AdminReviews.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/services/realapi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/services/realapi.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/types/backend.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/types/backend.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,18 +58,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "kerolos119"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;kerolos119&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/kerolos119/Inkora.git",
-    "accountId": "a23fabc6-1541-4660-a319-aebe6493b48e"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/kerolos119/Inkora.git&quot;,
+    &quot;accountId&quot;: &quot;a23fabc6-1541-4660-a319-aebe6493b48e&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 8

@@ -28,6 +28,8 @@ public class OrderDto {
 
     @NotBlank(message = "shipping phone is required")
     private String shippingPhone;
+    private String shippingName;
+    private String shippingCity;
 
     @Size(max = 5000, message = "note must not exceed 5000 character")
     private String note;

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
 import { Category } from '../../types/index.js';
@@ -90,7 +91,7 @@ export const AdminCategories: React.FC = () => {
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#65513F] dark:text-[#A99A82] mb-2">
                 <span>{c.slug}</span>
-                <span>{c.bookCount} Editions</span>
+                <span>{c.bookCount} Books</span>
               </div>
               <h3 className="font-editorial text-2xl text-[#3B2B1E] dark:text-[#F3ECDD] mb-2">
                 {c.name}
@@ -121,7 +122,8 @@ export const AdminCategories: React.FC = () => {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        createPortal(
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setModalOpen(false)} />
           <div className="relative bg-[#FFFFFF] dark:bg-[#2A231B] border border-[#E3D6BC] dark:border-[#4A3E2E] p-6 max-w-md w-full space-y-4 z-10 animate-in fade-in shadow-xl">
             <div className="flex items-center justify-between border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-2">
@@ -178,7 +180,8 @@ export const AdminCategories: React.FC = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+ document.body)
       )}
     </div>
   );

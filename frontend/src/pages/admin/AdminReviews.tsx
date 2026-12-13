@@ -52,8 +52,8 @@ export const AdminReviews: React.FC = () => {
         <table className="w-full text-start text-xs">
           <thead>
             <tr className="border-b border-[#E3D6BC] dark:border-[#4A3E2E] text-[#65513F] dark:text-[#A99A82] uppercase tracking-wider font-mono text-xs">
-              <th className="p-3">Book Edition</th>
-              <th className="p-3">Patron Reader</th>
+              <th className="p-3">Book</th>
+              <th className="p-3">Customer</th>
               <th className="p-3">Rating</th>
               <th className="p-3">Commentary</th>
               <th className="p-3">Date</th>

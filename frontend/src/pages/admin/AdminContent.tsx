@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, X } from 'lucide-react';
 import { Post } from '../../types/index.js';
@@ -127,7 +128,8 @@ export const AdminContent: React.FC<{ kind: 'post' | 'news' }> = ({ kind }) => {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        createPortal(
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-black/60" onClick={() => setIsModalOpen(false)} />
           <div className="relative w-full max-w-2xl bg-[#FFFFFF] dark:bg-[#2A231B] border border-[#E3D6BC] dark:border-[#4A3E2E] p-6 sm:p-8 space-y-6 z-10 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-3">
@@ -176,7 +178,8 @@ export const AdminContent: React.FC<{ kind: 'post' | 'news' }> = ({ kind }) => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+ document.body)
       )}
     </div>
   );

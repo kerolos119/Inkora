@@ -16,6 +16,8 @@ public class AuthorDto {
     @NotBlank(message = "name of author is required")
     private String name;
 
+    private String imagePath;
+
     private Boolean isActive;
 
 }

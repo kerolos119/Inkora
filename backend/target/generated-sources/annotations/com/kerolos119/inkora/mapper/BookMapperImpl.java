@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-10-20T16:05:23+0300",
+    date = "2026-12-14T01:41:01+0200",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.11 (Eclipse Adoptium)"
 )
 @Component
@@ -68,8 +68,10 @@ public class BookMapperImpl implements BookMapper {
         bookDto.price( entity.getPrice() );
         bookDto.stock( entity.getStock() );
         bookDto.includes( entity.getIncludes() );
+        bookDto.isActive( entity.getIsActive() );
 
         bookDto.categoryId( entity.getCategories() != null ? entity.getCategories().stream().map(c -> c.getId()).toList() : null );
+        bookDto.categoryNames( entity.getCategories() != null ? entity.getCategories().stream().map(c -> c.getName()).toList() : null );
 
         return bookDto.build();
     }
@@ -83,6 +85,12 @@ public class BookMapperImpl implements BookMapper {
         Book.BookBuilder<?, ?> book = Book.builder();
 
         book.publicationDate( dto.getPublicationYear() );
+        if ( dto.getIsActive() != null ) {
+            book.isActive( dto.getIsActive() );
+        }
+        else {
+            book.isActive( true );
+        }
         book.id( dto.getId() );
         book.bookTitle( dto.getBookTitle() );
         book.bookDescription( dto.getBookDescription() );
@@ -107,6 +115,9 @@ public class BookMapperImpl implements BookMapper {
         }
 
         entity.setPublicationDate( dto.getPublicationYear() );
+        if ( dto.getIsActive() != null ) {
+            entity.setIsActive( dto.getIsActive() );
+        }
         entity.setBookTitle( dto.getBookTitle() );
         entity.setBookDescription( dto.getBookDescription() );
         entity.setNumberOfPages( dto.getNumberOfPages() );

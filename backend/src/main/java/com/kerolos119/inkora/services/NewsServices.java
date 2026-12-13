@@ -90,9 +90,6 @@ public class NewsServices implements BaseService<NewsDto, String, SearchRequest>
             ));
         }
 
-        if (request.getIsActive() == null || request.getIsActive()){
-            query.addCriteria(Criteria.where("isActive").is(true));
-        }
 
         long total= template.count(query, News.class);
 

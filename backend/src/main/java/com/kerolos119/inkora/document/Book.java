@@ -57,7 +57,8 @@ public class Book extends Auditable {
 
     @Indexed
     @NotNull
-    private Boolean isActive= true;
+    @Builder.Default
+    private Boolean isActive = true;
 
     @Indexed
     private Integer stock;

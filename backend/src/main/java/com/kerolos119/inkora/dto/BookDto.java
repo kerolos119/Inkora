@@ -69,4 +69,10 @@ public class BookDto {
 
     private List<String> categoryId;
 
+    /** Lets the admin hide/show a book. When missing it is treated as true (see BookMapper). */
+    private Boolean isActive;
+
+    /** Read-only: category names, filled from the book's categories. */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private List<String> categoryNames;
 }

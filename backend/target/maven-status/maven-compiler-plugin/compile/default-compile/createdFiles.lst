@@ -6,8 +6,10 @@ com\kerolos119\inkora\mapper\NewsMapperImpl.class
 com\kerolos119\inkora\services\BookServices.class
 com\kerolos119\inkora\controller\UsersController.class
 com\kerolos119\inkora\controller\ShippingSettingController.class
+com\kerolos119\inkora\dto\BookReviewDto$BookReviewDtoBuilder.class
 com\kerolos119\inkora\dto\DashboardDto$LowStockBookDto.class
 com\kerolos119\inkora\dto\NewsDto$NewsDtoBuilder.class
+com\kerolos119\inkora\services\BookReviewService.class
 com\kerolos119\inkora\document\Category$CategoryBuilder.class
 com\kerolos119\inkora\dto\CustomerDto.class
 com\kerolos119\inkora\document\NewsLikes$NewsLikesBuilder.class
@@ -41,6 +43,7 @@ com\kerolos119\inkora\services\CustomUserDetailsService.class
 com\kerolos119\inkora\document\News$NewsBuilderImpl.class
 com\kerolos119\inkora\document\PostComment$PostCommentBuilderImpl.class
 com\kerolos119\inkora\dto\AuthorDto$AuthorDtoBuilder.class
+com\kerolos119\inkora\dto\BookReviewDto.class
 com\kerolos119\inkora\mapper\NewsLikesMapper.class
 com\kerolos119\inkora\model\CartItem.class
 com\kerolos119\inkora\dto\CategoryDto$CategoryDtoBuilder.class
@@ -100,6 +103,7 @@ com\kerolos119\inkora\document\Book$BookBuilderImpl.class
 com\kerolos119\inkora\dto\NewsCommentDto$NewsCommentDtoBuilder.class
 com\kerolos119\inkora\services\ShippingSettingService.class
 com\kerolos119\inkora\mapper\NewsMapper.class
+com\kerolos119\inkora\Utils\SecurityUtils.class
 com\kerolos119\inkora\model\PaymentMethod.class
 com\kerolos119\inkora\mapper\PostLikesMapper.class
 com\kerolos119\inkora\mapper\CartMapperImpl.class
@@ -112,6 +116,7 @@ com\kerolos119\inkora\dto\ResetPasswordRequest.class
 com\kerolos119\inkora\document\Author$AuthorBuilder.class
 com\kerolos119\inkora\dto\PostsDto.class
 com\kerolos119\inkora\dto\SearchRequest.class
+com\kerolos119\inkora\Utils\UserNameResolver.class
 com\kerolos119\inkora\services\AuthServices.class
 com\kerolos119\inkora\repository\ShippingSettingRepository.class
 com\kerolos119\inkora\mapper\BookMapper.class
@@ -130,6 +135,7 @@ com\kerolos119\inkora\services\SequenceService.class
 com\kerolos119\inkora\dto\ShippingSettingDto.class
 com\kerolos119\inkora\services\CategoryServices.class
 com\kerolos119\inkora\dto\CartDto.class
+com\kerolos119\inkora\document\BookReview$BookReviewBuilderImpl.class
 com\kerolos119\inkora\document\Post$PostBuilderImpl.class
 com\kerolos119\inkora\config\OrderNumberBackfill.class
 com\kerolos119\inkora\document\ShippingSetting.class
@@ -159,14 +165,18 @@ com\kerolos119\inkora\controller\CategoryController.class
 com\kerolos119\inkora\exception\GlobalExceptionHandler.class
 com\kerolos119\inkora\repository\BookRepository.class
 com\kerolos119\inkora\repository\UserRepository.class
+com\kerolos119\inkora\document\BookReview.class
 com\kerolos119\inkora\document\Cart$CartBuilder.class
 com\kerolos119\inkora\controller\AuthController.class
+com\kerolos119\inkora\repository\BookReviewRepository.class
 com\kerolos119\inkora\dto\BookDto.class
 com\kerolos119\inkora\services\PostCommentServices.class
 com\kerolos119\inkora\mapper\NewsCommentMapperImpl.class
 com\kerolos119\inkora\mapper\PostCommentMapperImpl.class
 com\kerolos119\inkora\repository\AuthorRepository.class
+com\kerolos119\inkora\model\ReviewStatus.class
 com\kerolos119\inkora\document\Order$OrderBuilder.class
+com\kerolos119\inkora\document\BookReview$BookReviewBuilder.class
 com\kerolos119\inkora\mapper\CartMapper.class
 com\kerolos119\inkora\Utils\OtpCache$OtpEntry.class
 com\kerolos119\inkora\document\NewsComment$NewsCommentBuilderImpl.class
@@ -176,6 +186,7 @@ com\kerolos119\inkora\document\News$NewsBuilder.class
 com\kerolos119\inkora\dto\DashboardDto$RevenueTrendDto.class
 com\kerolos119\inkora\dto\ErrorResponse.class
 com\kerolos119\inkora\dto\DashboardDto$RecentOrderDto.class
+com\kerolos119\inkora\controller\BookReviewController.class
 com\kerolos119\inkora\model\TokenInfo.class
 com\kerolos119\inkora\document\NewsLikes.class
 com\kerolos119\inkora\document\Category.class
@@ -183,5 +194,6 @@ com\kerolos119\inkora\services\PostLikeServices.class
 com\kerolos119\inkora\config\SecurityConfig.class
 com\kerolos119\inkora\mapper\UsersMapperImpl.class
 com\kerolos119\inkora\mapper\PostLikesMapperImpl.class
+com\kerolos119\inkora\dto\ReviewSummaryDto.class
 com\kerolos119\inkora\model\Role.class
 com\kerolos119\inkora\model\OrderItem.class

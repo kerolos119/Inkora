@@ -47,7 +47,7 @@ public class NewsCommentController implements BaseController<NewsCommentDto, Str
     }
 
 
-    @GetMapping("/news/{id}")
+    @GetMapping("/news/{newsId}")
     public List<NewsCommentDto> getByNews(@PathVariable String newsId) {
         return services.getByNewsId(newsId);
     }

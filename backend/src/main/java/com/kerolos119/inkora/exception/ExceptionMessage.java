@@ -63,6 +63,8 @@ public final class ExceptionMessage {
     public static final String FILE_NOT_EMPTY = "file.not.empty";
     public static final String FILE_NOT_IMAGE = "file.not.image";
     public static final String INVALID_UPLOAD_TYPE = "upload.type.invalid";
+    public static final String CLOUDINARY_NOT_CONFIGURED = "cloudinary.not.configured";
+    public static final String IMAGE_UPLOAD_FAILED = "image.upload.failed";
 
 
     // Review

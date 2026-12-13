@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, Eye, CheckCircle, Package, Truck, XCircle } from 'lucide-react';
 import { Order, OrderStatus } from '../../types/index.js';
@@ -109,8 +110,8 @@ export const AdminOrders: React.FC = () => {
           <thead>
             <tr className="border-b border-[#E3D6BC] dark:border-[#4A3E2E] text-[#65513F] dark:text-[#A99A82] uppercase tracking-wider font-mono text-xs">
               <th className="p-3">Order #</th>
-              <th className="p-3">Patron</th>
-              <th className="p-3">Volumes</th>
+              <th className="p-3">Customer</th>
+              <th className="p-3">Books</th>
               <th className="p-3">Total</th>
               <th className="p-3">Date</th>
               <th className="p-3">Status</th>
@@ -174,7 +175,8 @@ export const AdminOrders: React.FC = () => {
 
       {/* Order Dossier Inspection Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        createPortal(
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setSelectedOrder(null)} />
           <div className="relative w-full max-w-xl bg-[#FFFFFF] dark:bg-[#2A231B] border border-[#E3D6BC] dark:border-[#4A3E2E] shadow-2xl p-6 sm:p-8 space-y-6 z-10 animate-in fade-in">
             <div className="flex items-center justify-between border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-3">
@@ -241,7 +243,8 @@ export const AdminOrders: React.FC = () => {
               <span>${selectedOrder.totalAmount.toFixed(2)}</span>
             </div>
           </div>
-        </div>
+        </div>,
+ document.body)
       )}
     </div>
   );

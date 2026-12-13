@@ -12,6 +12,8 @@ public interface OrderMapper extends BaseMapper<OrderDto, Order> {
     @Override
     @Mapping(target = "shippingAddress", source = "shippingDetails.address")
     @Mapping(target = "shippingPhone",   source = "shippingDetails.phoneNumber")
+    @Mapping(target = "shippingName",    source = "shippingDetails.name")
+    @Mapping(target = "shippingCity",    source = "shippingDetails.city")
     @Mapping(target = "orderStatus",     source = "status")
     @Mapping(target = "usersId",         source = "userId")
     @Mapping(target = "items",           source = "orderItems")
@@ -20,6 +22,8 @@ public interface OrderMapper extends BaseMapper<OrderDto, Order> {
     @Override
     @Mapping(target = "shippingDetails.address",     source = "shippingAddress")
     @Mapping(target = "shippingDetails.phoneNumber", source = "shippingPhone")
+    @Mapping(target = "shippingDetails.name",        source = "shippingName")
+    @Mapping(target = "shippingDetails.city",        source = "shippingCity")
     @Mapping(target = "status",      source = "orderStatus")
     @Mapping(target = "userId",      source = "usersId")
     @Mapping(target = "orderItems",  source = "items")
@@ -41,6 +45,8 @@ public interface OrderMapper extends BaseMapper<OrderDto, Order> {
     @Mapping(target = "id",      ignore = true)
     @Mapping(target = "shippingDetails.address",     source = "shippingAddress")
     @Mapping(target = "shippingDetails.phoneNumber", source = "shippingPhone")
+    @Mapping(target = "shippingDetails.name",        source = "shippingName")
+    @Mapping(target = "shippingDetails.city",        source = "shippingCity")
     @Mapping(target = "status",      source = "orderStatus")
     @Mapping(target = "userId",      source = "usersId")
     @Mapping(target = "orderItems",  source = "items")

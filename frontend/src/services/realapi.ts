@@ -72,6 +72,16 @@ function mapBook(value: BackendBookDto | ApiRecord): Book {
   };
 }
 
+let categoryNamesCache: Promise<Map<string, string>> | null = null;
+async function withCategoryNames<T extends Book | Book[]>(input: T): Promise<T> {
+  categoryNamesCache ??= request<BackendCategoryDto[]>('/category/all')
+    .then((list) => new Map(list.map((c) => [String(c.id), String(c.name ?? '')])))
+    .catch(() => { categoryNamesCache = null; return new Map<string, string>(); });
+  const names = await categoryNamesCache;
+  const fill = (b: Book): Book => ({ ...b, categoryNames: b.categoryId.map((id) => names.get(id)).filter((n): n is string => !!n) });
+  return (Array.isArray(input) ? input.map(fill) : fill(input as Book)) as T;
+}
+
 function mapCategory(value: BackendCategoryDto | ApiRecord): Category {
   const name = String(value.name ?? '');
   return {
@@ -450,7 +460,7 @@ const mockApi = {
 
   // ── Books ────────────────────────────────────────────────────────────
   getBooks: async (): Promise<Book[]> => {
-    return (await request<BackendBookDto[]>('/book/all')).map(mapBook);
+    return withCategoryNames((await request<BackendBookDto[]>('/book/all')).map(mapBook));
   },
 
   searchBooks: async (params: {
@@ -470,7 +480,7 @@ const mockApi = {
     queryParts.push('page=1', 'size=100');
 
     const q = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
-    const books = getCollection(await request<unknown>(`/book/search${q}`)).map(mapBook);
+    const books = await withCategoryNames(getCollection(await request<unknown>(`/book/search${q}`)).map(mapBook));
     const filtered = books.filter((book) =>
       (!params.categoryId || params.categoryId === 'all' || book.categoryId.includes(params.categoryId)) &&
       (!params.authorId || params.authorId === 'all' || book.authorId === params.authorId) &&
@@ -497,7 +507,7 @@ const mockApi = {
   },
 
   getBookById: async (id: string): Promise<Book> => {
-    return mapBook(await request<BackendBookDto>(`/book/${id}`));
+    return withCategoryNames(mapBook(await request<BackendBookDto>(`/book/${id}`)));
   },
 
   createBook: async (bookData: Partial<Book>): Promise<Book> => {

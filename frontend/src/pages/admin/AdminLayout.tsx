@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState } from 'react';
 import {
   LayoutDashboard,
@@ -17,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ThemeToggle } from '../../components/common/ThemeToggle.js';
 import { LanguageToggle } from '../../components/common/LanguageToggle';
-import { t } from '../../i18n';
+import { t, getLang } from '../../i18n';
 import { Truck } from 'lucide-react';
 
 interface AdminLayoutProps {
@@ -37,16 +38,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuItems = [
-    { id: 'overview', label: 'Executive Overview', icon: LayoutDashboard },
-    { id: 'books', label: 'Books & Editions', icon: BookOpen },
-    { id: 'orders', label: 'Orders & Dispatch', icon: ShoppingBag },
-    { id: 'customers', label: 'Patrons & Customers', icon: Users },
-    { id: 'categories', label: 'Categories & Taxonomy', icon: Layers },
-    { id: 'authors', label: 'Authors in Residence', icon: Feather },
-    { id: 'reviews', label: 'Reviews Moderation', icon: MessageSquare },
-    { id: 'posts', label: 'Journal Posts', icon: FileText },
-    { id: 'news', label: 'News & Announcements', icon: Newspaper },
-    { id: 'shipping', label: 'Shipping Fee', icon: Truck}
+    { id: 'overview', label: getLang() === 'ar' ? 'الرئيسية' : 'Home', icon: LayoutDashboard },
+    { id: 'books', label: getLang() === 'ar' ? 'الكتب' : 'Books', icon: BookOpen },
+    { id: 'orders', label: getLang() === 'ar' ? 'الطلبات' : 'Orders', icon: ShoppingBag },
+    { id: 'customers', label: getLang() === 'ar' ? 'العملاء' : 'Customers', icon: Users },
+    { id: 'categories', label: getLang() === 'ar' ? 'الأقسام' : 'Categories', icon: Layers },
+    { id: 'authors', label: getLang() === 'ar' ? 'المؤلفين' : 'Authors', icon: Feather },
+    { id: 'reviews', label: getLang() === 'ar' ? 'التقييمات' : 'Reviews', icon: MessageSquare },
+    { id: 'posts', label: getLang() === 'ar' ? 'المقالات' : 'Articles', icon: FileText },
+    { id: 'news', label: getLang() === 'ar' ? 'الأخبار' : 'News', icon: Newspaper },
+    { id: 'shipping', label: getLang() === 'ar' ? 'الشحن' : 'Shipping', icon: Truck}
   ];
 
   return (
@@ -132,17 +133,18 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
         {/* Mobile Sidebar Drawer */}
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 flex lg:hidden">
+          createPortal(
+<div className="fixed inset-0 z-50 flex lg:hidden">
             <div className="fixed inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
             <div className="relative w-64 bg-[#FAF6EC] dark:bg-[#2A231B] h-full p-4 space-y-4 shadow-xl animate-in slide-in-from-left duration-250">
               <div className="flex items-center justify-between border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-3">
-                <span className="font-editorial text-xl">Admin Navigation</span>
+                <span className="font-editorial text-xl">{t('admin.title')}</span>
                 <button onClick={() => setMobileOpen(false)} className="p-1 text-[#65513F]">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="space-y-1 text-xs font-mono">
+              <div className="space-y-1 text-sm">
                 {menuItems.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -165,11 +167,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 })}
               </div>
             </div>
-          </div>
+          </div>,
+ document.body)
         )}
 
         {/* Main Workspace Area with Ink Fade Animation */}
-        <main className="flex-1 p-6 sm:p-10 max-w-7xl mx-auto w-full overflow-x-hidden">
+        <main key={currentTab} className="flex-1 p-6 sm:p-10 max-w-7xl mx-auto w-full overflow-x-hidden">
           <div key={currentTab} className="animate-ink-fade">
             {children}
           </div>

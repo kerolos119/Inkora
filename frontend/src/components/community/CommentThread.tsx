@@ -31,13 +31,19 @@ export const CommentThread: React.FC<CommentThreadProps> = ({ kind, parentId, on
     setLoading(true);
     setLoadFailed(false);
     api.getComments(kind, parentId)
-      .then((rows) => { setComments(rows); onCountChange?.(rows.length); })
+      .then((rows) => { setComments(rows); })
       .catch(() => setLoadFailed(true))
       .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, parentId]);
 
   useEffect(load, [load]);
+
+  // tell the parent the count after render (never inside a state updater)
+  useEffect(() => {
+    if (!loading) onCountChange?.(comments.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [comments, loading]);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,7 +54,6 @@ export const CommentThread: React.FC<CommentThreadProps> = ({ kind, parentId, on
       const created = await api.addComment(kind, parentId, content);
       setComments((list) => {
         const next = [created, ...list];
-        onCountChange?.(next.length);
         return next;
       });
       setText('');
@@ -67,7 +72,6 @@ export const CommentThread: React.FC<CommentThreadProps> = ({ kind, parentId, on
       window.setTimeout(() => {
         setComments((list) => {
           const next = list.filter((c) => c.id !== id);
-          onCountChange?.(next.length);
           return next;
         });
         setRemovingId(null);

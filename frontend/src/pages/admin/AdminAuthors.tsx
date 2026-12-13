@@ -75,10 +75,10 @@ export const AdminAuthors: React.FC = () => {
       <div className="border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-4 flex items-end justify-between">
         <div>
           <span className="text-sm sm:text-base uppercase font-mono tracking-widest text-[#8A6238] dark:text-[#D9AE6B] font-semibold">
-            Literary Fellowship
+            
           </span>
           <h1 className="font-editorial text-3xl sm:text-4xl leading-tight text-[#3B2B1E] dark:text-[#F3ECDD] mt-1">
-            Authors in Residence
+            Authors
           </h1>
         </div>
         <button
@@ -86,7 +86,7 @@ export const AdminAuthors: React.FC = () => {
           className="px-4 py-2 bg-[#8A6238] dark:bg-[#D9AE6B] text-[#FAF6EC] text-sm font-semibold uppercase tracking-wider hover:bg-[#6F4D2B] dark:hover:bg-[#CBA77B] transition-colors flex items-center gap-1.5 font-mono btn-press shadow-xs"
         >
           <Plus className="w-4 h-4" />
-          <span>Register Author</span>
+          <span>Add Author</span>
         </button>
       </div>
 
@@ -98,10 +98,10 @@ export const AdminAuthors: React.FC = () => {
           >
             <div>
               <div className="w-14 h-14 overflow-hidden mb-3 border border-[#E3D6BC] dark:border-[#4A3E2E] rounded-[1px]">
-                <img src={a.photo} alt={a.name} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300" />
+                <img src={a.photo} onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} alt={a.name} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300" />
               </div>
               <span className="text-sm font-mono uppercase tracking-wide text-[#75451F] dark:text-[#E7C58D] dark:text-[#D9AE6B] font-semibold">
-                {a.booksCount} Works
+                {a.booksCount} Books
               </span>
               <h3 className="font-editorial text-2xl sm:text-[1.7rem] leading-snug text-[#3B2B1E] dark:text-[#F3ECDD] mt-1 mb-3">
                 {a.name}

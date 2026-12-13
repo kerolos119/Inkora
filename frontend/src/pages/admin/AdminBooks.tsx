@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { t } from '../../i18n';
 import React, { useState, useEffect } from 'react';
 import {
@@ -86,7 +87,7 @@ export const AdminBooks: React.FC = () => {
       stock: 25,
       publisher: 'Inkora Editions',
       coverImage: '',
-      categoryId: [categories[0]?.id || 'cat-1'],
+      categoryId: categories[0]?.id ? [categories[0].id] : [],
     });
     setIsModalOpen(true);
   };
@@ -127,11 +128,11 @@ export const AdminBooks: React.FC = () => {
       if (editingBook) {
         const updated = await api.updateBook(editingBook.id, form);
         setBooks(books.map((b) => (b.id === updated.id ? updated : b)));
-        showToast(`Edition "${updated.bookTitle}" updated successfully`);
+        showToast(`Book "${updated.bookTitle}" updated successfully`);
       } else {
         const created = await api.createBook(form);
         setBooks([created, ...books]);
-        showToast(`New volume "${created.bookTitle}" registered into catalog`);
+        showToast(`Book "${created.bookTitle}" added`);
       }
       setIsModalOpen(false);
     } catch (err: any) {
@@ -145,7 +146,7 @@ export const AdminBooks: React.FC = () => {
       await api.deleteBook(id);
       setBooks(books.filter((b) => b.id !== id));
       setDeleteConfirmId(null);
-      showToast('Book removed from registry', 'info');
+      showToast('Book deleted', 'info');
     } catch (err: any) {
       showToast(t('admin.deleteFail'), 'error');
     }
@@ -186,7 +187,7 @@ export const AdminBooks: React.FC = () => {
           className="px-5 py-2.5 bg-[#8A6238] dark:bg-[#D9AE6B] text-[#FAF6EC] text-xs font-semibold uppercase tracking-wider hover:bg-[#6F4D2B] dark:hover:bg-[#CBA77B] transition-colors flex items-center gap-2 cursor-pointer shadow-xs font-mono btn-press"
         >
           <Plus className="w-4 h-4" />
-          <span>Inscribe New Edition</span>
+          <span>Add Book</span>
         </button>
       </div>
 
@@ -292,19 +293,20 @@ export const AdminBooks: React.FC = () => {
 
       {/* Add / Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        createPortal(
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setIsModalOpen(false)} />
           <div className="relative w-full max-w-2xl bg-[#FFFFFF] dark:bg-[#2A231B] border border-[#E3D6BC] dark:border-[#4A3E2E] shadow-2xl p-6 sm:p-8 space-y-6 z-10 animate-in fade-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#E3D6BC] dark:border-[#4A3E2E] pb-3">
               <h3 className="font-editorial text-2xl text-[#3B2B1E] dark:text-[#F3ECDD]">
-                {editingBook ? 'Edit Book Edition' : 'Inscribe New Edition'}
+                {editingBook ? 'Edit Book' : 'Add Book'}
               </h3>
               <button onClick={() => setIsModalOpen(false)} className="p-1 text-[#65513F] hover:text-[#3B2B1E] btn-press">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 text-xs font-mono">
+            <form onSubmit={handleSave} className="space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs uppercase tracking-wider font-semibold text-[#3B2B1E] dark:text-[#F3ECDD] block mb-1">
@@ -315,7 +317,7 @@ export const AdminBooks: React.FC = () => {
                     value={form.bookTitle || ''}
                     onChange={(e) => setForm({ ...form, bookTitle: e.target.value })}
                     required
-                    placeholder="e.g. The Architecture of Solitude"
+                    placeholder="Book name"
                     className="w-full px-3 py-2 border border-[#E3D6BC] dark:border-[#4A3E2E] bg-transparent text-[#3B2B1E] dark:text-[#F3ECDD]"
                   />
                 </div>
@@ -337,7 +339,7 @@ export const AdminBooks: React.FC = () => {
 
               <div>
                 <label className="text-xs uppercase tracking-wider font-semibold text-[#3B2B1E] dark:text-[#F3ECDD] block mb-1">
-                  Description & Critical Notes
+                  Description
                 </label>
                 <textarea
                   value={form.bookDescription || ''}
@@ -487,12 +489,14 @@ export const AdminBooks: React.FC = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+ document.body)
       )}
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        createPortal(
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/60" onClick={() => setDeleteConfirmId(null)} />
           <div className="relative bg-[#FFFFFF] dark:bg-[#2A231B] border border-[#8E1F1F]/40 p-6 max-w-sm w-full space-y-4 z-10 animate-in fade-in shadow-xl">
             <h4 className="font-editorial text-xl text-[#8E1F1F] dark:text-[#E25858]">{t('admin.deleteTitle')}</h4>
@@ -514,7 +518,8 @@ export const AdminBooks: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+ document.body)
       )}
     </div>
   );

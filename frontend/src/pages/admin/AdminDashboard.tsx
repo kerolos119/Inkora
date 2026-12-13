@@ -269,7 +269,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigateTab })
             <thead>
               <tr className="border-b border-[#E3D6BC] dark:border-[#4A3E2E] text-[#65513F] dark:text-[#A99A82] uppercase tracking-wider font-mono text-xs">
                 <th className="py-2.5">Order #</th>
-                <th className="py-2.5">Patron</th>
+                <th className="py-2.5">Customer</th>
                 <th className="py-2.5">Total</th>
                 <th className="py-2.5">Status</th>
                 <th className="py-2.5 text-end">Quick Action</th>
