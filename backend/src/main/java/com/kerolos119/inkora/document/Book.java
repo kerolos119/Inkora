@@ -41,6 +41,23 @@ public class Book extends Auditable {
 
     private String coverType;
 
+
+    private String publisher;
+
+
+
+    @Builder.Default
+
+
+    private Boolean featured = false;
+
+
+
+    @Builder.Default
+
+
+    private Boolean bestseller = false;
+
     private String paperType;
 
     private LocalDate publicationDate;

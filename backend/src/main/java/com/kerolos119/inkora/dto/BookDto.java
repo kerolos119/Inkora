@@ -40,6 +40,8 @@ public class BookDto {
     @NotBlank(message = "cover type is required")
     private String coverType;
 
+    private String publisher;
+
     @NotBlank(message = "paper type is required")
     private String paperType;
 
@@ -75,4 +77,22 @@ public class BookDto {
     /** Read-only: category names, filled from the book's categories. */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private List<String> categoryNames;
+
+    /** Read-only: average of APPROVED reviews (0 when there are none). Filled by BookServices. */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Double rating;
+
+    /** Read-only: number of APPROVED reviews. Filled by BookServices. */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Integer reviewCount;
+
+    /** Shown in the "Featured" tab on the home page. Set by the admin. */
+    private Boolean featured;
+
+    /** Shown in the "Bestsellers" tab on the home page. Set by the admin. */
+    private Boolean bestseller;
+
+    /** Read-only: true for books added in the last 30 days (computed, not stored). */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Boolean newArrival;
 }

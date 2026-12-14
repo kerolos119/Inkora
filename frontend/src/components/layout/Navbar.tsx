@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3.5 cursor-pointer group select-none"
           >
             {/* Fountain Pen Nib Emblem */}
-            <div className="w-9 h-9 flex items-center justify-center bg-[#3B2B1E] dark:bg-[#8A6238] text-[#FAF6EC] shadow-xs group-hover:bg-[#8A6238] dark:group-hover:bg-[#604626] transition-all nib-hover">
+            <div className="navbar-mark w-9 h-9 flex items-center justify-center bg-[#3B2B1E] dark:bg-[#8A6238] text-[#FAF6EC] shadow-xs group-hover:bg-[#8A6238] dark:group-hover:bg-[#604626] transition-all nib-hover">
               <svg className="w-5 h-5 text-[#FAF6EC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m12 2 4 7-4 13-4-13 4-7z"/>
                 <circle cx="12" cy="11" r="1.5" fill="currentColor"/>
@@ -90,10 +90,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-editorial text-3xl font-semibold tracking-widest uppercase text-[#3B2B1E] dark:text-[#F3ECDD] group-hover:text-[#8A6238] dark:group-hover:text-[#D9AE6B] transition-colors">
+              <span className="navbar-title font-editorial text-3xl font-semibold tracking-widest uppercase text-[#3B2B1E] dark:text-[#F3ECDD] group-hover:text-[#8A6238] dark:group-hover:text-[#D9AE6B] transition-colors">
                 INKORA
               </span>
-              <span className="text-xs uppercase tracking-[0.28em] text-[#65513F] dark:text-[#A99A82] -mt-1 font-mono">
+              <span className="navbar-tagline text-xs uppercase tracking-[0.28em] text-[#65513F] dark:text-[#A99A82] -mt-1 font-mono">
                 {t('x.589be7')}
               </span>
             </div>
@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action Icons: Search, Wishlist, Cart, Account, Theme */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="navbar-actions flex items-center gap-1 sm:gap-2">
             {/* Search Input / Trigger */}
             <div className="relative">
               {isSearchExpanded ? (
@@ -212,10 +212,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             {!user ? (
               <button
                 onClick={() => onNavigate('auth')}
+                aria-label={t('auth.signIn')}
                 className="flex items-center gap-2 px-4 py-2 bg-[#8A6238] text-[#FAF6EC] hover:bg-[#6F4D2B] transition-colors font-semibold btn-press"
               >
                 <LogIn className="w-4 h-4 rtl:-scale-x-100" />
-                <span>{t('auth.signIn')}</span>
+                <span className="navbar-signin-label">{t('auth.signIn')}</span>
               </button>
             ) : (
             <div className="relative">

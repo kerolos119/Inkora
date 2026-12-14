@@ -114,6 +114,9 @@ function bookPayload(book: Partial<Book>): ApiRecord {
     numberOfPages: book.numberOfPages,
     bookSize: book.bookSize,
     coverType: book.coverType,
+    publisher: book.publisher,
+    featured: book.featured ?? false,
+    bestseller: book.bestseller ?? false,
     paperType: book.paperType,
     publicationYear: book.publicationYear,
     language: book.language,
@@ -324,7 +327,7 @@ export function mapShipping(value: ApiRecord): ShippingSettings {
   };
 }
 
-const API_BASE = '/api/v1';
+const API_BASE: string = (import.meta.env.VITE_API_URL as string | undefined) || '/api/v1';
 
 function getAuthHeader(): Record<string, string> {
   const token = localStorage.getItem('inkora_token');

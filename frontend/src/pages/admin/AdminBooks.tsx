@@ -45,7 +45,9 @@ export const AdminBooks: React.FC = () => {
     price: 32.00,
     discount: 0,
     stock: 20,
-    publisher: 'Inkora Editions',
+    publisher: 'Inkora',
+    featured: false,
+    bestseller: false,
     coverImage: '',
     categoryId: [],
   });
@@ -85,7 +87,9 @@ export const AdminBooks: React.FC = () => {
       price: 29.50,
       discount: 0,
       stock: 25,
-      publisher: 'Inkora Editions',
+      publisher: 'Inkora',
+      featured: false,
+      bestseller: false,
       coverImage: '',
       categoryId: categories[0]?.id ? [categories[0].id] : [],
     });
@@ -391,10 +395,33 @@ export const AdminBooks: React.FC = () => {
                 </div>
               </div>
 
+              <div>
+                <label className="text-xs uppercase tracking-wider font-semibold text-[#3B2B1E] dark:text-[#F3ECDD] block mb-1">
+                  Publisher
+                </label>
+                <input
+                  value={form.publisher}
+                  onChange={(e) => setForm({ ...form, publisher: e.target.value })}
+                  placeholder="Inkora"
+                  className="w-full px-3 py-2 border border-[#E3D6BC] dark:border-[#4A3E2E] bg-[#FAF6EC] dark:bg-[#2A231B] text-[#3B2B1E] dark:text-[#F3ECDD]"
+                />
+              </div>
+
+              <div className="flex flex-wrap gap-6 text-base">
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={!!form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
+                  Featured
+                </label>
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={!!form.bestseller} onChange={(e) => setForm({ ...form, bestseller: e.target.checked })} />
+                  Bestseller
+                </label>
+              </div>
+
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs uppercase tracking-wider font-semibold text-[#3B2B1E] dark:text-[#F3ECDD] block mb-1">
-                    Binding Style
+                    Cover Type
                   </label>
                   <select
                     value={form.coverType}

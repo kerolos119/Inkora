@@ -1155,7 +1155,9 @@ button:disabled,
 }
 
 /* bigger type everywhere */
-html { font-size: 125%; }
+html { font-size: 100%; }
+@media (min-width: 640px) { html { font-size: 112.5%; } }
+@media (min-width: 1024px) { html { font-size: 125%; } }
 /* library shelf */
 .book-card { perspective: 900px; }
 .book-card .book-cover-sheen { box-shadow: 0 10px 0 -1px #8a6238, 0 18px 14px -6px rgb(40 25 10 / .45); transform-origin: bottom center; transition: transform .45s cubic-bezier(.2,.8,.3,1); }
@@ -1221,3 +1223,20 @@ html[dir="rtl"] .animate-ink-fade, html[dir="rtl"] .admin-shell main { transform
 @keyframes pageTurn { from { transform: perspective(2200px) rotateY(-95deg); opacity: 0; filter: brightness(.55); } 45% { opacity: 1; } to { transform: perspective(2200px) rotateY(0); filter: none; } }
 @keyframes pageTurnRtl { from { transform: perspective(2200px) rotateY(95deg); opacity: 0; filter: brightness(.55); } 45% { opacity: 1; } to { transform: perspective(2200px) rotateY(0); filter: none; } }
 @media (prefers-reduced-motion: reduce) { .animate-ink-fade, .admin-shell main, body::before { animation: none !important; } }
+
+/* phones: keep the top bar inside the screen */
+@media (max-width: 639px) {
+  .navbar-tagline, .navbar-signin-label { display: none; }
+  .navbar-title { font-size: 1.25rem !important; letter-spacing: .08em !important; }
+  .navbar-mark { width: 2.1rem !important; height: 2.1rem !important; }
+  .navbar-actions button { font-size: .8rem !important; }
+  .navbar-actions { gap: 0 !important; }
+  .navbar-actions button { padding-left: .4rem !important; padding-right: .4rem !important; }
+  body::after { box-shadow: inset 0 0 60px 6px rgb(92 52 12 / .35), inset 0 0 8px rgb(60 30 5 / .45); }
+}
+html, body { overflow-x: clip; max-width: 100%; }
+@media (max-width: 400px) {
+  .navbar-actions button { padding-left: .22rem !important; padding-right: .22rem !important; }
+  .navbar-title { font-size: 1.1rem !important; letter-spacing: .05em !important; }
+  .navbar-mark { width: 1.8rem !important; height: 1.8rem !important; }
+}

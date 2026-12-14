@@ -19,6 +19,11 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
+import com.kerolos119.inkora.document.BookReview;
+import com.kerolos119.inkora.model.ReviewStatus;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -51,6 +56,25 @@ public class BookServices implements BaseService<BookDto, String, SearchRequest>
 
         Book savedBook = repo.save(book);
         return mapper.toDto(savedBook);
+    }
+
+    /** Adds the average rating and review count (APPROVED reviews only) to each book. */
+    private List<BookDto> withRatings(List<BookDto> books) {
+        if (books.isEmpty()) return books;
+        List<String> ids = books.stream().map(BookDto::getId).toList();
+        Aggregation agg = Aggregation.newAggregation(
+                Aggregation.match(Criteria.where("bookId").in(ids).and("status").is(ReviewStatus.APPROVED)),
+                Aggregation.group("bookId").avg("rating").as("avg").count().as("count"));
+        Map<String, org.bson.Document> stats = new HashMap<>();
+        template.aggregate(agg, BookReview.class, org.bson.Document.class)
+                .getMappedResults().forEach(d -> stats.put(d.getString("_id"), d));
+        List<BookDto> result = new ArrayList<>(books);
+        result.forEach(b -> {
+            org.bson.Document d = stats.get(b.getId());
+            b.setRating(d == null ? 0.0 : Math.round(((Number) d.get("avg")).doubleValue() * 10) / 10.0);
+            b.setReviewCount(d == null ? 0 : ((Number) d.get("count")).intValue());
+        });
+        return result;
     }
 
     private List<Category> categories(List<String> categoriesId){
@@ -110,14 +134,14 @@ public class BookServices implements BaseService<BookDto, String, SearchRequest>
 
     @Override
     public BookDto getById(String id) {
-        return mapper.toDto(readById(id));
+        return withRatings(List.of(mapper.toDto(readById(id)))).get(0);
     }
 
     @Override
     public List<BookDto> getAll() {
-        return repo.findAll().stream()
+        return withRatings(repo.findAll().stream()
                 .map(mapper::toDto)
-                .toList();
+                .toList());
     }
 
     @Override
@@ -146,9 +170,9 @@ public class BookServices implements BaseService<BookDto, String, SearchRequest>
 
         query.with(request.pageable());
 
-        List<BookDto> books = template.find(query, Book.class).stream()
+        List<BookDto> books = withRatings(template.find(query, Book.class).stream()
                 .map(mapper::toDto)
-                .toList();
+                .toList());
 
         int totalPages = (int) Math.ceil((double) total / request.getSize());
         return new PageResult<>(books, total, totalPages);

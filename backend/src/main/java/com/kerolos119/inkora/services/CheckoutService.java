@@ -1,5 +1,7 @@
 package com.kerolos119.inkora.services;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.mongodb.client.result.UpdateResult;
 import com.kerolos119.inkora.document.Book;
 import com.kerolos119.inkora.document.Cart;
@@ -36,6 +38,9 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class CheckoutService {
+
+    private static final Logger log = LoggerFactory.getLogger(CheckoutService.class);
+
 
     private final CartRepository cartRepo;
     private final OrderRepository orderRepo;
@@ -99,8 +104,7 @@ public class CheckoutService {
 
                 if (result.getMatchedCount() == 0) {
                     // Stock was insufficient — compensate and abort
-                    rollbackStock(decremented);
-                    orderRepo.delete(savedOrder);
+                    abortOrder(decremented, savedOrder);
                     throw new CustomException(ExceptionMessage.STOCK_EXCEEDED, HttpStatus.CONFLICT);
                 }
                 decremented.add(item);
@@ -109,8 +113,7 @@ public class CheckoutService {
             throw e;
         } catch (Exception e) {
             // Unexpected error — still compensate to keep stock consistent
-            rollbackStock(decremented);
-            orderRepo.delete(savedOrder);
+            abortOrder(decremented, savedOrder);
             throw e;
         }
 
@@ -127,14 +130,19 @@ public class CheckoutService {
 
         Users user = userRepo.findById(userId).orElse(null);
         if (user != null) {
-            emailServices.sendHtmlMail(user.getEmail(),
-                    emailMessages.orderConfirmation(
-                            user.getUsername(),
-                            savedOrder.getId(),
-                            savedOrder.getOrderItems(),
-                            savedOrder.getTotalAmount()
-                    )
-            );
+            try {
+                emailServices.sendHtmlMail(user.getEmail(),
+                        emailMessages.orderConfirmation(
+                                user.getUsername(),
+                                savedOrder.getId(),
+                                savedOrder.getOrderItems(),
+                                savedOrder.getTotalAmount()
+                        )
+                );
+            } catch (Exception e) {
+                // the order is already saved - a mail problem must not fail the checkout
+                log.warn("Order {} saved but confirmation email failed: {}", savedOrder.getId(), e.getMessage());
+            }
         }
 
         return orderMapper.toDto(savedOrder);
@@ -163,13 +171,28 @@ public class CheckoutService {
         return order;
     }
 
+    /** Undo a failed checkout: give the stock back, then remove the order. Never throws. */
+    private void abortOrder(List<CartItem> decremented, Order savedOrder) {
+        rollbackStock(decremented);
+        try {
+            orderRepo.delete(savedOrder);
+        } catch (Exception e) {
+            log.error("Checkout rollback: could not delete order {} - please remove it manually", savedOrder.getId(), e);
+        }
+    }
+
     private void rollbackStock(List<CartItem> decremented) {
         for (CartItem item : decremented) {
-            template.updateFirst(
-                    Query.query(Criteria.where("_id").is(new ObjectId(item.getBookId()))),
-                    new Update().inc("stock", item.getQuantity()),
-                    Book.class
-            );
+            try {
+                template.updateFirst(
+                        Query.query(Criteria.where("_id").is(new ObjectId(item.getBookId()))),
+                        new Update().inc("stock", item.getQuantity()),
+                        Book.class
+                );
+            } catch (Exception e) {
+                // keep going so the other books still get their stock back
+                log.error("Checkout rollback: could not restore {} x book {}", item.getQuantity(), item.getBookId(), e);
+            }
         }
     }
 

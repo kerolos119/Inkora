@@ -46,11 +46,14 @@ management:
         include: "health,mappings"
 
 springdoc:
+  # Off by default so production never exposes the API map.
+  # Turn on for local work:  SWAGGER_ENABLED=true
   api-docs:
     path: /api-docs
+    enabled: ${SWAGGER_ENABLED:false}
   swagger-ui:
     path: /swagger-ui/index.html
-    enabled: ${SWAGGER_ENABLED:true}
+    enabled: ${SWAGGER_ENABLED:false}
 
 jwt:
   # No default on purpose: must come from .env or an environment variable

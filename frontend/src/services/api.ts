@@ -2,7 +2,7 @@
 import { realApi, mapReview, mapComment, mapPost, mapShipping, type CommentKind } from "./realapi";
 import { Book, Category, Author, Cart, Order, Review, Post, PostComment, User, LoginResponse, OrderStatus, ShippingSetting } from '../types/index.js';
 
-const API_BASE = '/api/v1';
+const API_BASE: string = (import.meta.env.VITE_API_URL as string | undefined) || '/api/v1';
 
 function getAuthHeader(): Record<string, string> {
   const token = localStorage.getItem('inkora_token');

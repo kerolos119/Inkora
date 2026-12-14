@@ -244,7 +244,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               </div>
               <div>
                 <span className="text-[#65513F] dark:text-[#A99A82] block">{t('x.61d70d')}</span>
-                <span className="font-medium text-[#3B2B1E] dark:text-[#F3ECDD]">{book.publisher}</span>
+                <span className="font-medium text-[#3B2B1E] dark:text-[#F3ECDD]">{book.publisher || '—'}</span>
               </div>
               <div>
                 <span className="text-[#65513F] dark:text-[#A99A82] block">{t('x.483bf2')}</span>

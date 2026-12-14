@@ -17,6 +17,10 @@ public interface BookMapper extends BaseMapper<BookDto, Book> {
             "java(entity.getCategories() != null ? entity.getCategories().stream().map(c -> c.getId()).toList() : null)")
     @Mapping(target = "categoryNames", expression =
             "java(entity.getCategories() != null ? entity.getCategories().stream().map(c -> c.getName()).toList() : null)")
+    @Mapping(target = "newArrival", expression =
+            "java(entity.getCreatedAt() != null && entity.getCreatedAt().isAfter(java.time.Instant.now().minus(java.time.Duration.ofDays(30))))")
+    @Mapping(target = "rating", ignore = true)
+    @Mapping(target = "reviewCount", ignore = true)
     @Mapping(target = "publicationYear", source = "publicationDate")
     BookDto toDto(Book entity);
 
@@ -25,6 +29,8 @@ public interface BookMapper extends BaseMapper<BookDto, Book> {
     @Mapping(target = "categories",      ignore = true)
     @Mapping(target = "publicationDate", source = "publicationYear")
     @Mapping(target = "isActive", source = "isActive", defaultValue = "true")
+    @Mapping(target = "featured", source = "featured", defaultValue = "false")
+    @Mapping(target = "bestseller", source = "bestseller", defaultValue = "false")
     @Mapping(target = "version",   ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "createdBy", ignore = true)
@@ -38,6 +44,10 @@ public interface BookMapper extends BaseMapper<BookDto, Book> {
     @Mapping(target = "categories",      ignore = true)
     @Mapping(target = "publicationDate", source = "publicationYear")
     @Mapping(target = "isActive", source = "isActive",
+            nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "featured", source = "featured",
+            nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "bestseller", source = "bestseller",
             nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "version",   ignore = true)
     @Mapping(target = "createdAt", ignore = true)

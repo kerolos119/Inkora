@@ -75,7 +75,7 @@ export const BookCard: React.FC<BookCardProps> = ({
         <div className="flex-1 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs text-[#7A6652] dark:text-[#A99A82] mb-1 font-mono">
-              <span>{book.coverType} · {book.publisher}</span>
+              <span>{book.coverType}{book.publisher ? ` · ${book.publisher}` : ''}</span>
               <div className="flex items-center gap-1 text-[#3B2B1E] dark:text-[#F3ECDD]">
                 <Star className="w-3 h-3 fill-[#C27835] text-[#C27835]" />
                 <span className="font-semibold text-xs">{book.rating.toFixed(1)}</span>
